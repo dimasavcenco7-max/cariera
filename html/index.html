@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>START IT – Primul pas în cariera IT</title>
+    <style>
+        :root {
+            --bg-paper: #f6f3eb;
+            --bg-card: #ffffff;
+            --bg-tint: #eae4d3;
+            --ink: #121212;
+            --ink-soft: #4a4a45;
+            --accent-orange: #ff5722;
+            --accent-emerald: #0d9488;
+            --accent-yellow: #facc15;
+            --border-thick: 2px solid #121212;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background-color: var(--bg-paper);
+            background-image: radial-gradient(#121212 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Antet cu personalitate */
+        .site-header {
+            background-color: var(--ink);
+            color: var(--bg-paper);
+            padding: 3.5rem 0 3rem;
+            border-bottom: 4px solid var(--accent-orange);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .site-header h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .site-header h1 span {
+            color: var(--accent-orange);
+        }
+
+        .site-header .slogan {
+            font-size: 1.15rem;
+            color: #d6d3c9;
+            max-width: 680px;
+        }
+
+        /* Navigare lipită sus */
+        .main-nav {
+            background-color: var(--bg-paper);
+            border-bottom: var(--border-thick);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.8rem 0;
+        }
+
+        .main-nav a {
+            display: inline-block;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.45rem 1rem;
+            border: var(--border-thick);
+            border-radius: 6px;
+            background-color: var(--bg-card);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .main-nav a:hover {
+            background-color: var(--accent-orange);
+            color: #ffffff;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        /* Secțiunea Hero */
+        .hero {
+            padding: 3rem 0 1.5rem;
+        }
+
+        .hero-card {
+            background-color: var(--bg-card);
+            border: var(--border-thick);
+            border-radius: 12px;
+            padding: 2.25rem;
+            box-shadow: 6px 6px 0 var(--ink);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-card h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        .hero-card p {
+            color: var(--ink-soft);
+            font-size: 1.05rem;
+        }
+
+        .hero-stats {
+            background-color: var(--bg-tint);
+            border: var(--border-thick);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .hero-stats div {
+            padding: 0.4rem 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #8c887d;
+        }
+
+        .hero-stats div:last-child {
+            border-bottom: none;
+        }
+
+        .hero-stats span {
+            color: var(--accent-orange);
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-right: 0.35rem;
+        }
+
+        /* Secțiuni */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+
+        .disclaimer {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            border: var(--border-thick);
+            padding: 0.75rem 1.1rem;
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 var(--ink);
+            font-size: 0.92rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Grid carduri */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: var(--border-thick);
+            border-radius: 12px;
+            padding: 1.6rem;
+            box-shadow: 5px 5px 0 var(--ink);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 var(--accent-orange);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .job-num {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 900;
+            background-color: var(--ink);
+            color: #ffffff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-junior {
+            background-color: #ffedd5;
+            color: #9a3412;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.65rem;
+            line-height: 1.3;
+        }
+
+        .card p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            padding-top: 0.9rem;
+            border-top: 2px dashed #d6d3c9;
+        }
+
+        .skill-tags span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            background-color: var(--bg-paper);
+            border: 1.5px solid var(--ink);
+            padding: 0.2rem 0.55rem;
+            border-radius: 5px;
+        }
+
+        /* Secțiune Studii */
+        .section-studies {
+            background-color: var(--bg-tint);
+            border-top: var(--border-thick);
+            border-bottom: var(--border-thick);
+        }
+
+        .study-card:hover {
+            box-shadow: 8px 8px 0 var(--accent-emerald);
+        }
+
+        .domain-tag {
+            display: inline-block;
+            margin-top: auto;
+            padding: 0.4rem 0.75rem;
+            background-color: var(--accent-emerald);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+        }
+
+        .external-links {
+            margin-top: 2.5rem;
+            background-color: var(--bg-card);
+            border: var(--border-thick);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .external-links h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+        }
+
+        .external-links ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .external-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.92rem;
+            background-color: var(--bg-paper);
+            border: 1.5px solid var(--ink);
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .external-links a:hover {
+            background-color: var(--ink);
+            color: var(--accent-yellow);
+        }
+
+        /* Subsol */
+        .site-footer {
+            background-color: var(--ink);
+            color: var(--bg-paper);
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .site-footer p {
+            margin-bottom: 0.4rem;
+        }
+
+        .site-footer strong {
+            color: var(--accent-yellow);
+        }
+
+        /* Adaptabilitate ecrane înguste */
+        @media (max-width: 768px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-header h1 {
+                font-size: 1.85rem;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+            }
+
+            .main-nav a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header" id="acasa">
+        <div class="container">
+            <span class="header-badge">Portal de orientare profesională • CEITI</span>
+            <h1>START <span>IT</span> – Primul pas în cariera IT</h1>
+            <p class="slogan">Ghidul tău practic de la absolvire spre primul loc de muncă sau următoarea etapă de studii.</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#acasa">Acasă</a></li>
+                <li><a href="#locuri-de-munca">Locuri de muncă</a></li>
+                <li><a href="#continua-studiile">Continuă studiile</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <div>
+                        <h2>Pregătit pentru debutul în tehnologie?</h2>
+                        <p>Acest portal este creat special pentru absolvenții programului de 3 ani în meseria de <strong>Operator pentru suportul tehnic al calculatoarelor</strong>. Descoperă roluri accesibile la început de drum, competențele cerute și opțiunile educaționale disponibile.</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div><span>10</span> Oferte didactice IT</div>
+                        <div><span>05</span> Direcții de studii</div>
+                        <div><span>03</span> Ani de formare valorificați</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="locuri-de-munca">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Oferte de angajare la început de carieră</h2>
+                </div>
+                <p class="disclaimer"><strong>Notă:</strong> Ofertele prezentate mai jos sunt exemple didactice fictive, create pentru exercițiu, și nu reprezintă posturi vacante verificate.</p>
+
+                <div class="cards-grid">
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#01</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Operator suport tehnic IT</h3>
+                            <p>Preluarea solicitărilor utilizatorilor, diagnosticarea problemelor uzuale și oferirea asistenței tehnice de bază.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Windows</span>
+                            <span>Comunicare</span>
+                            <span>Depanare de bază</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#02</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Tehnician service calculatoare – junior</h3>
+                            <p>Verificarea componentelor hardware, identificarea defecțiunilor frecvente și pregătirea sistemelor pentru reparație.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Hardware PC</span>
+                            <span>Diagnosticare</span>
+                            <span>Atenție la detalii</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#03</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Operator introducere și validare date</h3>
+                            <p>Introducerea, verificarea și actualizarea informațiilor în aplicații interne și registre electronice.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Tastare</span>
+                            <span>Excel</span>
+                            <span>Acuratețe</span>
+                            <span>Confidențialitate</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#04</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Help Desk / Service Desk – nivel 1</h3>
+                            <p>Înregistrarea tichetelor, clasificarea solicitărilor primite și ghidarea pas cu pas a utilizatorilor.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Comunicare</span>
+                            <span>Ticketing</span>
+                            <span>Sisteme de operare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#05</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Asistent instalare software</h3>
+                            <p>Instalarea și configurarea aplicațiilor de lucru, actualizarea programelor și documentarea intervențiilor.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Windows</span>
+                            <span>Instalare aplicații</span>
+                            <span>Documentare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#06</span>
+                                <span class="badge badge-junior">Junior</span>
+                            </div>
+                            <h3>Asistent administrare rețea</h3>
+                            <p>Sprijin în verificarea conectivității, organizarea cablării și monitorizarea echipamentelor de rețea.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>TCP/IP</span>
+                            <span>LAN</span>
+                            <span>Routere &amp; Switch-uri</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#07</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Operator monitorizare echipamente</h3>
+                            <p>Urmărirea stării echipamentelor IT și semnalarea rapidă a incidentelor către personalul responsabil.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Atenție</span>
+                            <span>Utilizare aplicații</span>
+                            <span>Raportare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#08</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Asistent mentenanță echipamente periferice</h3>
+                            <p>Verificarea imprimantelor, scannerelor și altor periferice, instalarea driverelor și testarea funcționării.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Periferice</span>
+                            <span>Drivere</span>
+                            <span>Diagnosticare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#09</span>
+                                <span class="badge badge-junior">Junior</span>
+                            </div>
+                            <h3>Asistent administrare conținut web</h3>
+                            <p>Actualizarea textelor, imaginilor și documentelor pe pagini web folosind un sistem de administrare.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>HTML de bază</span>
+                            <span>Editare imagini</span>
+                            <span>Redactare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <div class="card-top">
+                                <span class="job-num">#10</span>
+                                <span class="badge">Începător</span>
+                            </div>
+                            <h3>Asistent tehnic într-un laborator IT</h3>
+                            <p>Pregătirea calculatoarelor înainte de ore, verificarea funcționării și oferirea suportului tehnic în sală.</p>
+                        </div>
+                        <div class="skill-tags">
+                            <span>Hardware</span>
+                            <span>Software</span>
+                            <span>Organizare</span>
+                            <span>Comunicare</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="continua-studiile" class="section-studies">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Continuă studiile</h2>
+                    <p>Opțiuni educaționale de explorat. <em>Condițiile de acces, durata și oferta actuală trebuie verificate în anunțurile oficiale ale instituțiilor de învățământ.</em></p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="card study-card">
+                        <div>
+                            <h3>Dezvoltarea aplicațiilor web</h3>
+                            <p>Aprofundarea HTML, CSS, JavaScript și a tehnologiilor pentru realizarea site-urilor și aplicațiilor web.</p>
+                        </div>
+                        <span class="domain-tag">Direcție: Dezvoltare web / Front-end</span>
+                    </article>
+
+                    <article class="card study-card">
+                        <div>
+                            <h3>Programarea și testarea produselor program</h3>
+                            <p>Continuarea pregătirii în programare, verificarea funcționării aplicațiilor și identificarea erorilor.</p>
+                        </div>
+                        <span class="domain-tag">Direcție: Programare / Testare software</span>
+                    </article>
+
+                    <article class="card study-card">
+                        <div>
+                            <h3>Rețele de calculatoare</h3>
+                            <p>Studierea infrastructurii de rețea, configurării echipamentelor și administrării serviciilor de rețea.</p>
+                        </div>
+                        <span class="domain-tag">Direcție: Tehnician rețele / Administrare IT</span>
+                    </article>
+
+                    <article class="card study-card">
+                        <div>
+                            <h3>Cursuri de specializare IT</h3>
+                            <p>Cursuri de inițiere sau perfecționare în administrarea sistemelor, suport tehnic, securitate digitală ori baze de date.</p>
+                        </div>
+                        <span class="domain-tag">Direcție: Dezvoltare continuă și certificări</span>
+                    </article>
+
+                    <article class="card study-card">
+                        <div>
+                            <h3>Studii postsecundare în domenii conexe</h3>
+                            <p>Explorarea programelor profesionale din domeniul tehnologiilor informației, în funcție de condițiile de admitere.</p>
+                        </div>
+                        <span class="domain-tag">Direcție: Calificare profesională suplimentară</span>
+                    </article>
+                </div>
+
+                <div class="external-links">
+                    <h3>Resurse oficiale și educaționale</h3>
+                    <ul>
+                        <li><a href="https://ceiti.md/programe/" target="_blank" rel="noopener noreferrer">CEITI – Programe de formare profesională ↗</a></li>
+                        <li><a href="https://ceiti.md/meseria-conexa-it/" target="_blank" rel="noopener noreferrer">CEITI – Operator pentru suportul tehnic al calculatoarelor ↗</a></li>
+                        <li><a href="https://web.ceiti.md/" target="_blank" rel="noopener noreferrer">CEITI – Site didactic Dezvoltare Web ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <p><strong>Proiect:</strong> START IT – Primul pas în cariera IT</p>
+            <p><strong>Autor:</strong> [Numele și Prenumele tău] | <strong>Grupa / Anul:</strong> [Grupa ta, 2026]</p>
+            <p><strong>Contact:</strong> startit.orientare@exemplu.md • Chișinău, Moldova</p>
+        </div>
+    </footer>
+
+</body>
+</html>
